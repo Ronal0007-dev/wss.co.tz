@@ -1,0 +1,79 @@
+doctype html
+html(lang='en')
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    meta(name='robots' content='noindex')
+    title Messages — #{config.company}
+    link(rel='icon' href='/img/favicon.svg' type='image/svg+xml')
+    link(rel='stylesheet' href='/css/admin.css')
+  body
+    header.bar
+      .bar__inner
+        strong= config.company
+        span.bar__sep /
+        span Messages
+        .bar__spacer
+        a.bar__link(href='/' target='_blank' rel='noopener') View site
+        a.bar__link(href='/admin/export.csv') Export CSV
+        form(method='post' action='/admin/logout')
+          input(type='hidden' name='_csrf' value=csrf)
+          button.bar__btn(type='submit') Sign out
+
+    main.page
+      .page__head
+        h1 Customer messages
+        p.page__meta #{counts.total} total · #{counts.unread} unread
+
+      form.filters(method='get' action='/admin')
+        .tabs(role='tablist')
+          a(href='/admin' + (q ? '?q=' + encodeURIComponent(q) : '') class=filter === 'all' ? 'is-on' : '') All
+          a(href='/admin?f=unread' + (q ? '&q=' + encodeURIComponent(q) : '') class=filter === 'unread' ? 'is-on' : '') Unread
+        if filter === 'unread'
+          input(type='hidden' name='f' value='unread')
+        input.search(type='search' name='q' value=q placeholder='Search name, email, message…' aria-label='Search messages')
+        button(type='submit') Search
+
+      if !messages.length
+        p.empty
+          if q || filter === 'unread'
+            | No messages match this view.
+          else
+            | No messages yet. They will appear here when someone uses the contact form.
+      else
+        ul.msgs
+          each m in messages
+            li.msg(class=m.read ? '' : 'is-unread')
+              .msg__top
+                h2= m.name
+                span.msg__when= m.when
+                if !m.read
+                  span.pill New
+              p.msg__contact
+                a(href='mailto:' + m.email)= m.email
+                if m.phone
+                  |  ·
+                  a(href='tel:' + m.phone.replace(/[^+\d]/g, ''))= m.phone
+                  if m.waDigits.length >= 9
+                    |  ·
+                    a(href='https://wa.me/' + m.waDigits target='_blank' rel='noopener') WhatsApp
+              if m.service
+                p.msg__service Interested in: #{m.service}
+              p.msg__text= m.message
+              .msg__actions
+                if m.read
+                  form(method='post' action='/admin/messages/' + m.id + '/unread')
+                    input(type='hidden' name='_csrf' value=csrf)
+                    input(type='hidden' name='back' value='/admin' + (filter === 'unread' ? '?f=unread' : ''))
+                    button(type='submit') Mark unread
+                else
+                  form(method='post' action='/admin/messages/' + m.id + '/read')
+                    input(type='hidden' name='_csrf' value=csrf)
+                    input(type='hidden' name='back' value='/admin' + (filter === 'unread' ? '?f=unread' : ''))
+                    button(type='submit') Mark read
+                form(method='post' action='/admin/messages/' + m.id + '/delete' data-confirm='Delete this message permanently?')
+                  input(type='hidden' name='_csrf' value=csrf)
+                  input(type='hidden' name='back' value='/admin' + (filter === 'unread' ? '?f=unread' : ''))
+                  button.danger(type='submit') Delete
+
+    script(src='/js/admin.js' defer)

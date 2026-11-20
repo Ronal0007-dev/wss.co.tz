@@ -1,0 +1,211 @@
+extends layout
+
+block content
+  include _icons
+  - const svcIcons = { cctv: 'camera', fence: 'bolt', network: 'network', gate: 'gate', wholesale: 'box' }
+
+  //- ============ HERO ============
+  section.hero#top
+    svg.hero__grid(aria-hidden='true' focusable='false')
+      defs
+        pattern#grid(width='56' height='56' patternUnits='userSpaceOnUse')
+          path(d='M56 0H0V56' fill='none' stroke='#fff' stroke-opacity='.07')
+      rect(width='100%' height='100%' fill='url(#grid)')
+
+    .wrap.hero__main
+      .hero__copy
+        p.badge
+          span.badge__dot
+          span(data-i18n='hero.eyebrow')= t('hero.eyebrow')
+        h1.hero__title(data-i18n-html='hero.title.html')!= t('hero.title.html')
+        p.hero__lead(data-i18n='hero.lead')= t('hero.lead')
+        .hero__actions
+          a.btn.btn--red(href='#contact')
+            span(data-i18n='hero.cta1')= t('hero.cta1')
+            +icon('arrow')(width='18' height='18')
+          a.btn.btn--ghost(href='#services' data-i18n='hero.cta2')= t('hero.cta2')
+
+      .hero__panel(aria-hidden='true')
+        .monitor#monitor
+          .monitor__bar
+            span.monitor__title(data-i18n='panel.title')= t('panel.title')
+            span.monitor__live
+              i
+              span(data-i18n='panel.live')= t('panel.live')
+          .monitor__tiles
+            .tile
+              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
+                path(d='M0 70h160M30 70V30M130 70V30M30 30h100M60 70V30M100 70V30')
+              span.tile__id CAM 01
+              span.tile__name(data-i18n='panel.cam1')= t('panel.cam1')
+              i.tile__rec
+            .tile
+              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
+                path(d='M0 74h160M18 74v-16h40v16M80 74v-20h46v20M20 58l6-8h26l6 8')
+              span.tile__id CAM 02
+              span.tile__name(data-i18n='panel.cam2')= t('panel.cam2')
+            .tile
+              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
+                path(d='M0 72h160M16 72V36M46 72V36M76 72V36M106 72V36M136 72V36M10 44h140M10 56h140')
+              span.tile__id CAM 03
+              span.tile__name(data-i18n='panel.cam3')= t('panel.cam3')
+            .tile
+              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
+                path(d='M0 76h160M96 76V24h40v52M20 60h50v16M28 60V50h34v10')
+              span.tile__id CAM 04
+              span.tile__name(data-i18n='panel.cam4')= t('panel.cam4')
+          ul.monitor__status
+            li
+              +icon('bolt')(width='18' height='18')
+              span.s__name(data-i18n='panel.fence')= t('panel.fence')
+              span.s__val(data-i18n='panel.fence.s')= t('panel.fence.s')
+            li
+              +icon('gate')(width='18' height='18')
+              span.s__name(data-i18n='panel.gate')= t('panel.gate')
+              span.s__val(data-i18n='panel.gate.s')= t('panel.gate.s')
+            li
+              +icon('wifi')(width='18' height='18')
+              span.s__name(data-i18n='panel.net')= t('panel.net')
+              span.s__val(data-i18n='panel.net.s')= t('panel.net.s')
+
+    .hero__trust
+      ul.wrap
+        each n in [1, 2, 3, 4]
+          li
+            +icon('check')(width='18' height='18')
+            span(data-i18n='hero.t' + n)= t('hero.t' + n)
+
+  //- ============ WHAT WE DO ============
+  section.section.services#services
+    .wrap.services__grid
+      .services__intro(data-reveal='up')
+        p.eyebrow(data-i18n='svc.eyebrow')= t('svc.eyebrow')
+        h2.h2(data-i18n-html='svc.title.html')!= t('svc.title.html')
+        p.lead(data-i18n='svc.intro')= t('svc.intro')
+        a.btn.btn--navy(href='#contact')
+          span(data-i18n='svc.cta')= t('svc.cta')
+          +icon('arrow')(width='18' height='18')
+
+      ol.svc-list
+        each key, i in config.services
+          - const trade = key === 'wholesale'
+          li.svc(class=trade ? 'svc--trade' : '' data-reveal='up' data-d=i)
+            span.svc__icon
+              +icon(svcIcons[key])(width='24' height='24')
+            .svc__body
+              .svc__head
+                h3(data-i18n='svc.' + key + '.title')= t('svc.' + key + '.title')
+                if trade
+                  span.svc__badge(data-i18n='svc.trade')= t('svc.trade')
+                else
+                  span.svc__no= String(i + 1).padStart(2, '0')
+              p(data-i18n='svc.' + key + '.text')= t('svc.' + key + '.text')
+              ul.tags
+                each n in [1, 2, 3]
+                  li(data-i18n='svc.' + key + '.f' + n)= t('svc.' + key + '.f' + n)
+              if trade
+                a.svc__link(href='#contact')
+                  span(data-i18n='svc.wholesale.cta')= t('svc.wholesale.cta')
+                  +icon('arrow')(width='16' height='16')
+
+  //- ============ ABOUT ============
+  section.section.about#about
+    .wrap.about__grid
+      .about__text
+        p.eyebrow(data-reveal='up' data-i18n='about.eyebrow')= t('about.eyebrow')
+        h2.h2(data-reveal='up' data-d='1' data-i18n-html='about.title.html')!= t('about.title.html')
+        p.about__p1(data-reveal='up' data-d='2' data-i18n='about.p1')= t('about.p1')
+        p.about__p2(data-reveal='up' data-d='3' data-i18n='about.p2')= t('about.p2')
+        div(data-reveal='up' data-d='4')
+          h3.about__label(data-i18n='about.serve')= t('about.serve')
+          ul.chips
+            each n in [1, 2, 3, 4, 5]
+              li(data-i18n='about.serve' + n)= t('about.serve' + n)
+
+      .process(data-reveal='left')
+        h3.process__title(data-i18n='about.steps')= t('about.steps')
+        ol.steps(data-line)
+          each n in [1, 2, 3, 4]
+            li
+              span.steps__n= n
+              div
+                h4(data-i18n='about.s' + n + '.title')= t('about.s' + n + '.title')
+                p(data-i18n='about.s' + n + '.text')= t('about.s' + n + '.text')
+
+  //- ============ PARTNERS ============
+  section.section.partners#partners
+    .wrap
+      .partners__head
+        div(data-reveal='up')
+          p.eyebrow(data-i18n='partners.eyebrow')= t('partners.eyebrow')
+          h2.h2(data-i18n-html='partners.title.html')!= t('partners.title.html')
+        p.lead(data-reveal='up' data-d='1' data-i18n='partners.text')= t('partners.text')
+      ul.logos
+        each p, i in config.partners
+          li(data-reveal='up' data-d=i)
+            if p.logo
+              img(src=p.logo alt=p.name loading='lazy')
+            else
+              span= p.name
+
+  //- ============ CONTACT ============
+  section.section.contact#contact
+    .wrap.contact__grid
+      .contact__info(data-reveal='up')
+        p.eyebrow.eyebrow--light(data-i18n='contact.eyebrow')= t('contact.eyebrow')
+        h2.h2(data-i18n-html='contact.title.html')!= t('contact.title.html')
+        p.contact__text(data-i18n='contact.text')= t('contact.text')
+        ul.contact__list
+          li
+            span.ci: +icon('phone')(width='20' height='20')
+            div
+              small(data-i18n='contact.phone')= t('contact.phone')
+              a(href='tel:' + config.phone.replace(/[^+\d]/g, ''))= config.phone
+          li
+            span.ci: +icon('mail')(width='20' height='20')
+            div
+              small(data-i18n='contact.email')= t('contact.email')
+              a(href='mailto:' + config.email)= config.email
+          li
+            span.ci: +icon('pin')(width='20' height='20')
+            div
+              small(data-i18n='contact.visit')= t('contact.visit')
+              span= config.address
+          li
+            span.ci: +icon('clock')(width='20' height='20')
+            div
+              small(data-i18n='contact.hours')= t('contact.hours')
+              span(data-hours-en=config.hours.en data-hours-sw=config.hours.sw)= config.hours[lang]
+        a.btn.btn--white(href='https://wa.me/' + config.whatsapp target='_blank' rel='noopener' data-wa-number=config.whatsapp data-i18n='contact.whatsapp')= t('contact.whatsapp')
+
+      form.form#contactForm(novalidate data-reveal='left' data-d='1')
+        header.form__head
+          h3(data-i18n='form.title')= t('form.title')
+          p(data-i18n='form.note')= t('form.note')
+        input.hp(type='text' name='website' tabindex='-1' autocomplete='off' aria-hidden='true')
+        .field
+          label(for='f-name' data-i18n='form.name')= t('form.name')
+          input#f-name(name='name' type='text' autocomplete='name' maxlength='100' required)
+          small.err(data-err='name')
+        .field-row
+          .field
+            label(for='f-email' data-i18n='form.email')= t('form.email')
+            input#f-email(name='email' type='email' autocomplete='email' maxlength='160' required)
+            small.err(data-err='email')
+          .field
+            label(for='f-phone' data-i18n='form.phone')= t('form.phone')
+            input#f-phone(name='phone' type='tel' autocomplete='tel' maxlength='40')
+            small.err(data-err='phone')
+        .field
+          label(for='f-service' data-i18n='form.service')= t('form.service')
+          select#f-service(name='service')
+            option(value='' data-i18n='form.service.placeholder')= t('form.service.placeholder')
+            each key in config.services
+              option(value=key data-i18n='svc.' + key + '.title')= t('svc.' + key + '.title')
+            option(value='other' data-i18n='form.service.other')= t('form.service.other')
+        .field
+          label(for='f-message' data-i18n='form.message')= t('form.message')
+          textarea#f-message(name='message' rows='5' maxlength='2000' required)
+          small.err(data-err='message')
+        button.btn.btn--red.btn--block(type='submit' data-i18n='form.send')= t('form.send')
+        p.form__status(role='status' aria-live='polite')

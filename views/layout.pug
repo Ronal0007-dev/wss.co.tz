@@ -1,0 +1,80 @@
+include _icons
+doctype html
+html(lang=lang)
+  head
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title= t('meta.title')
+    meta(name='description' content=t('meta.description'))
+    meta(name='theme-color' content='#01016f')
+    link(rel='icon' href='/img/favicon.svg' type='image/svg+xml')
+    link(rel='preconnect' href='https://fonts.googleapis.com')
+    link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin)
+    link(rel='stylesheet' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap')
+    link(rel='stylesheet' href='/css/style.css')
+  body
+    a.skip(href='#main') Skip to content
+
+    header.nav#nav
+      .nav__inner
+        a.brand(href='#top' aria-label=config.company)
+          span.brand__mark(aria-hidden='true')
+          span.brand__name= config.company
+        nav.nav__links#navLinks(aria-label='Primary')
+          a(href='#services' data-i18n='nav.services')= t('nav.services')
+          a(href='#about' data-i18n='nav.about')= t('nav.about')
+          a(href='#partners' data-i18n='nav.partners')= t('nav.partners')
+          a.nav__cta(href='#contact' data-i18n='nav.contact')= t('nav.contact')
+        .nav__tools
+          .langswitch(role='group' aria-label=t('nav.langGroup') data-i18n-aria='nav.langGroup')
+            each l in ['en', 'sw']
+              button(type='button' data-lang=l lang=l class=(lang === l ? 'is-on' : '') aria-pressed=String(lang === l))= l.toUpperCase()
+          button.burger#burger(type='button' aria-expanded='false' aria-controls='navLinks' data-i18n-aria='nav.menu' aria-label=t('nav.menu'))
+            span
+            span
+            span
+      .nav__progress#progress(aria-hidden='true')
+
+    main#main
+      block content
+
+    footer.footer
+      .wrap
+        .footer__grid
+          div.footer__brand
+            a.brand(href='#top' aria-label=config.company)
+              span.brand__mark(aria-hidden='true')
+              span.brand__name= config.company
+            p(data-i18n='footer.tag')= t('footer.tag')
+          div
+            h3(data-i18n='footer.links')= t('footer.links')
+            ul
+              li: a(href='#services' data-i18n='nav.services')= t('nav.services')
+              li: a(href='#about' data-i18n='nav.about')= t('nav.about')
+              li: a(href='#partners' data-i18n='nav.partners')= t('nav.partners')
+              li: a(href='#contact' data-i18n='nav.contact')= t('nav.contact')
+          div
+            h3(data-i18n='footer.contact')= t('footer.contact')
+            ul
+              li: a(href='tel:' + config.phone.replace(/[^+\d]/g, ''))= config.phone
+              li: a(href='mailto:' + config.email)= config.email
+              li= config.address
+        .footer__bar
+          p
+            | © #{year} #{config.company}.
+            span(data-i18n='footer.rights')= t('footer.rights')
+          a(href='#top' data-i18n='footer.top')= t('footer.top')
+
+    a.wa#waBtn(
+      href='https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(t('whatsapp.prefill'))
+      target='_blank'
+      rel='noopener'
+      data-wa-number=config.whatsapp
+      data-i18n-aria='whatsapp.label'
+      aria-label=t('whatsapp.label')
+    )
+      svg(viewBox='0 0 32 32' width='28' height='28' aria-hidden='true' focusable='false')
+        path(fill='currentColor' d='M16.04 3C9.4 3 4 8.35 4 14.95c0 2.35.69 4.55 1.88 6.4L4 29l7.85-1.82a12.1 12.1 0 0 0 4.19.74C22.68 27.92 28 22.57 28 15.97 28 9.37 22.68 3 16.04 3Zm0 22.6c-1.3 0-2.58-.27-3.76-.78l-.42-.2-4.66 1.08 1.1-4.5-.28-.45a9.6 9.6 0 0 1-1.5-5.2c0-5.3 4.37-9.6 9.74-9.6 5.37 0 9.74 4.3 9.74 9.6 0 5.3-4.37 10.05-9.96 10.05Zm5.35-7.2c-.29-.15-1.74-.85-2.01-.95-.27-.1-.47-.15-.66.15-.2.29-.76.95-.93 1.15-.17.2-.34.22-.63.07-.29-.15-1.24-.45-2.36-1.44-.87-.77-1.46-1.72-1.63-2.01-.17-.29-.02-.45.13-.6.13-.13.29-.34.44-.5.15-.17.2-.29.29-.49.1-.2.05-.37-.02-.52-.07-.15-.66-1.59-.9-2.18-.24-.57-.48-.49-.66-.5h-.56c-.2 0-.52.07-.79.37-.27.29-1.03 1-1.03 2.45s1.06 2.84 1.2 3.04c.15.2 2.07 3.15 5.02 4.42.7.3 1.25.48 1.68.62.7.22 1.35.19 1.86.12.57-.09 1.74-.71 1.98-1.4.25-.69.25-1.28.17-1.4-.07-.12-.27-.2-.56-.34Z')
+
+    script#i18n(type='application/json')!= i18nJson
+    script(src='/js/main.js' defer)
