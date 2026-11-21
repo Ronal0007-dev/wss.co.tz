@@ -18,7 +18,7 @@ html(lang=lang)
     header.nav#nav
       .nav__inner
         a.brand(href='#top' aria-label=config.company)
-          span.brand__mark(aria-hidden='true')
+          //- span.brand__mark(aria-hidden='true')
           span.brand__name= config.company
         nav.nav__links#navLinks(aria-label='Primary')
           a(href='#services' data-i18n='nav.services')= t('nav.services')
@@ -43,7 +43,7 @@ html(lang=lang)
         .footer__grid
           div.footer__brand
             a.brand(href='#top' aria-label=config.company)
-              span.brand__mark(aria-hidden='true')
+              //- span.brand__mark(aria-hidden='true')
               span.brand__name= config.company
             p(data-i18n='footer.tag')= t('footer.tag')
           div

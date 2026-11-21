@@ -13,6 +13,7 @@ const store = require('./lib/store');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const isProd = process.env.NODE_ENV === 'production';
+const HTTPS_HOST = process.env.HTTPS_HOST || 'wss.co.tz';
 
 // Behind nginx / a hosting proxy, set TRUST_PROXY=1 so secure cookies and IPs work.
 if (isProd || process.env.TRUST_PROXY) app.set('trust proxy', 1);
@@ -40,6 +41,15 @@ app.use((req, res, next) => {
       "base-uri 'self'"
     ].join('; ')
   );
+  next();
+});
+
+app.use((req, res, next) => {
+  if (!isProd) return next();
+  if (!req.secure) {
+    return res.redirect(308, `https://${HTTPS_HOST}${req.originalUrl}`);
+  }
+  res.setHeader('Strict-Transport-Security', 'max-age=31536000');
   next();
 });
 
@@ -131,6 +141,13 @@ const contactLimit = limiter({ windowMs: 15 * 60 * 1000, max: 5 });
 const SERVICE_KEYS = [...config.services, 'other'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+function cleanText(value, maxLength, multiline = false) {
+  let text = String(value == null ? '' : value).normalize('NFC');
+  if (multiline) text = text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '');
+  else text = text.replace(/[\u0000-\u001f\u007f]/g, '');
+  return text.trim().slice(0, maxLength + 1);
+}
+
 app.post('/api/contact', contactLimit, (req, res) => {
   // Same-origin only.
   const origin = req.headers.origin;
@@ -147,13 +164,12 @@ app.post('/api/contact', contactLimit, (req, res) => {
   // Honeypot: real people never fill this hidden field. Pretend success for bots.
   if (body.website) return res.json({ ok: true });
 
-  const clean = (v, max) => String(v == null ? '' : v).trim().slice(0, max + 1);
   const data = {
-    name: clean(body.name, 100),
-    email: clean(body.email, 160),
-    phone: clean(body.phone, 40),
-    service: clean(body.service, 30),
-    message: clean(body.message, 2000)
+    name: cleanText(body.name, 100),
+    email: cleanText(body.email, 160),
+    phone: cleanText(body.phone, 40),
+    service: cleanText(body.service, 30),
+    message: cleanText(body.message, 2000, true)
   };
 
   const errors = {};
@@ -213,7 +229,7 @@ app.post('/admin/logout', requireAdmin, checkCsrf, (req, res) => {
 
 app.get('/admin', requireAdmin, (req, res) => {
   const filter = req.query.f === 'unread' ? 'unread' : 'all';
-  const q = String(req.query.q || '').slice(0, 100);
+  const q = cleanText(req.query.q, 100);
   const messages = store.list({ filter, q }).map((m) => ({
     ...m,
     when: dateFmt.format(new Date(m.createdAt)),
@@ -261,10 +277,17 @@ app.use((req, res) => res.status(404).render('404', { config, lang: getLang(req)
 
 app.use((err, req, res, next) => {
   console.error(err);
-  res.status(500).send('Something went wrong.');
+  if (res.headersSent) return next(err);
+  res.status(500).render('error', { config, status: 500 }, (renderErr, html) => {
+    if (renderErr) {
+      console.error(renderErr);
+      return res.status(500).type('text').send('Something went wrong.');
+    }
+    res.send(html);
+  });
 });
 
 app.listen(PORT, () => {
-  console.log(`Site running on http://localhost:${PORT}`);
+  console.log(`Site listening on port ${PORT}${isProd ? ' (HTTPS required)' : ''}`);
   if (!auth.hasAdmin()) console.log('No admin account yet. Run: npm run create-admin');
 });
