@@ -120,6 +120,10 @@ const dateFmt = new Intl.DateTimeFormat('en-GB', {
   timeStyle: 'short',
   timeZone: 'Africa/Dar_es_Salaam'
 });
+const monthFmt = new Intl.DateTimeFormat('en-GB', {
+  month: 'numeric',
+  timeZone: 'Africa/Dar_es_Salaam'
+});
 
 /* ---------- public site ---------- */
 app.get('/', (req, res) => {
@@ -132,6 +136,7 @@ app.get('/', (req, res) => {
     config,
     t: (key) => dict[key] || locales.en[key] || key,
     i18nJson: safeJson,
+    christmasSeason: monthFmt.format(new Date()) === '12',
     year: new Date().getFullYear()
   });
 });
