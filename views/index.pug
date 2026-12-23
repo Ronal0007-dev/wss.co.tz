@@ -2,7 +2,7 @@ extends layout
 
 block content
   include _icons
-  - const svcIcons = { cctv: 'camera', fence: 'bolt', network: 'network', gate: 'gate', wholesale: 'box' }
+  - const svcIcons = { cctv: 'camera', fence: 'bolt', network: 'network', gate: 'gate', fleet: 'pin', wholesale: 'box' }
 
   //- ============ HERO ============
   section.hero#top
@@ -32,28 +32,13 @@ block content
             span.monitor__live
               i
               span(data-i18n='panel.live')= t('panel.live')
-          .monitor__tiles
-            .tile
-              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
-                path(d='M0 70h160M30 70V30M130 70V30M30 30h100M60 70V30M100 70V30')
-              span.tile__id CAM 01
-              span.tile__name(data-i18n='panel.cam1')= t('panel.cam1')
-              i.tile__rec
-            .tile
-              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
-                path(d='M0 74h160M18 74v-16h40v16M80 74v-20h46v20M20 58l6-8h26l6 8')
-              span.tile__id CAM 02
-              span.tile__name(data-i18n='panel.cam2')= t('panel.cam2')
-            .tile
-              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
-                path(d='M0 72h160M16 72V36M46 72V36M76 72V36M106 72V36M136 72V36M10 44h140M10 56h140')
-              span.tile__id CAM 03
-              span.tile__name(data-i18n='panel.cam3')= t('panel.cam3')
-            .tile
-              svg(viewBox='0 0 160 100' fill='none' stroke='currentColor' stroke-width='1')
-                path(d='M0 76h160M96 76V24h40v52M20 60h50v16M28 60V50h34v10')
-              span.tile__id CAM 04
-              span.tile__name(data-i18n='panel.cam4')= t('panel.cam4')
+          .tile.tile--footage
+            //- CC0 footage: https://commons.wikimedia.org/wiki/File:Kochi_traffic_20260903_182015.webm
+            video#demoFootage(muted loop playsinline preload='none' poster='/img/demo-traffic.jpg')
+              source(src='/video/demo-traffic.mp4' type='video/mp4')
+            span.tile__id CAM 01
+            span.tile__name(data-i18n='panel.footage')= t('panel.footage')
+            i.tile__rec
           ul.monitor__status
             li
               +icon('bolt')(width='18' height='18')
@@ -140,12 +125,13 @@ block content
           p.eyebrow(data-i18n='partners.eyebrow')= t('partners.eyebrow')
           h2.h2(data-i18n-html='partners.title.html')!= t('partners.title.html')
         p.lead(data-reveal='up' data-d='1' data-i18n='partners.text')= t('partners.text')
-      ul.logos
-        each p, i in config.partners
-          li(data-reveal='up' data-d=i)
-            if p.logo
-              img(src=p.logo alt=p.name loading='lazy')
-            else
+      p.partners__hint(data-i18n='partners.scrollHint')= t('partners.scrollHint')
+      .logos-scroll(role='region' tabindex='0' aria-label=t('partners.scrollLabel') data-i18n-aria='partners.scrollLabel')
+        ul.logos
+          each p in config.partners
+            li
+              if p.logo
+                img(src=p.logo alt='' loading='lazy')
               span= p.name
 
   //- ============ CONTACT ============

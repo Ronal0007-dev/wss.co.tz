@@ -4,7 +4,23 @@
   var root = document.documentElement;
   root.classList.add('js');
 
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var motionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduceMotion = motionQuery && motionQuery.matches;
+  var demoFootage = document.getElementById('demoFootage');
+
+  function updateDemoMotion() {
+    reduceMotion = motionQuery && motionQuery.matches;
+    if (!demoFootage) return;
+    if (reduceMotion) {
+      demoFootage.pause();
+    } else {
+      var playback = demoFootage.play();
+      if (playback) playback.catch(function (error) { console.warn('Demo footage could not play:', error); });
+    }
+  }
+  if (motionQuery && motionQuery.addEventListener) motionQuery.addEventListener('change', updateDemoMotion);
+  else if (motionQuery && motionQuery.addListener) motionQuery.addListener(updateDemoMotion);
+  updateDemoMotion();
 
   var dict = {};
   try {

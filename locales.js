@@ -29,7 +29,8 @@ const en = {
   'hero.t4': 'Wholesale for installers',
 
   'panel.title': 'Site overview',
-  'panel.live': 'Live',
+  'panel.live': 'Demo',
+  'panel.footage': 'Sample footage',
   'panel.cam1': 'Main gate',
   'panel.cam2': 'Parking',
   'panel.cam3': 'Perimeter',
@@ -42,7 +43,7 @@ const en = {
   'panel.net.s': 'Online',
 
   'svc.eyebrow': 'What we do',
-  'svc.title.html': 'Five services, <em>one accountable team.</em>',
+  'svc.title.html': 'Six services, <em>one accountable team.</em>',
   'svc.intro':
     'Every job starts with a site survey and ends with a handover you can understand. You deal with one company from the first visit to the last service call.',
   'svc.cta': 'Request a quote',
@@ -71,6 +72,12 @@ const en = {
   'svc.gate.f1': 'Slide-gate motors',
   'svc.gate.f2': 'Remote, keypad and app',
   'svc.gate.f3': 'Manual release',
+  'svc.fleet.title': 'Fleet tracking',
+  'svc.fleet.text':
+    'Fleet tracking solutions to help you keep track of your vehicles and manage your fleet.',
+  'svc.fleet.f1': 'Vehicle tracking',
+  'svc.fleet.f2': 'Fleet visibility',
+  'svc.fleet.f3': 'Fleet management',
   'svc.wholesale.title': 'Wholesale supply',
   'svc.wholesale.text':
     'Cameras, recorders, cable, energisers and motors by the carton for installers and resellers, with honest lead times.',
@@ -105,6 +112,8 @@ const en = {
   'partners.title.html': 'Brands we stock and <em>people we work with.</em>',
   'partners.text':
     'Equipment from manufacturers we trust, and organisations that have trusted us with their sites.',
+  'partners.scrollHint': 'Scroll sideways to see all partners.',
+  'partners.scrollLabel': 'Partners, scroll horizontally to see more',
 
   'contact.eyebrow': 'Contact us',
   'contact.title.html': 'Tell us about <em>your site.</em>',
@@ -168,7 +177,8 @@ const sw = {
   'hero.t4': 'Bidhaa za jumla kwa mafundi',
 
   'panel.title': 'Muhtasari wa eneo',
-  'panel.live': 'Moja kwa moja',
+  'panel.live': 'Mfano',
+  'panel.footage': 'Picha za mfano',
   'panel.cam1': 'Lango kuu',
   'panel.cam2': 'Maegesho',
   'panel.cam3': 'Mzunguko',
@@ -181,7 +191,7 @@ const sw = {
   'panel.net.s': 'Unafanya kazi',
 
   'svc.eyebrow': 'Tunachofanya',
-  'svc.title.html': 'Huduma tano, <em>timu moja inayowajibika.</em>',
+  'svc.title.html': 'Huduma sita, <em>timu moja inayowajibika.</em>',
   'svc.intro':
     'Kila kazi huanza kwa kukagua eneo na kuisha kwa makabidhiano unayoyaelewa. Unashughulika na kampuni moja tangu ziara ya kwanza hadi huduma ya mwisho.',
   'svc.cta': 'Omba bei',
@@ -210,6 +220,12 @@ const sw = {
   'svc.gate.f1': 'Mota za milango',
   'svc.gate.f2': 'Remote, kibodi na app',
   'svc.gate.f3': 'Ufunguzi wa mkono',
+  'svc.fleet.title': 'Ufuatiliaji wa magari',
+  'svc.fleet.text':
+    'Huduma za ufuatiliaji zinazokusaidia kufuatilia na kusimamia magari yako.',
+  'svc.fleet.f1': 'Ufuatiliaji wa magari',
+  'svc.fleet.f2': 'Mwonekano wa magari',
+  'svc.fleet.f3': 'Usimamizi wa magari',
   'svc.wholesale.title': 'Bidhaa za jumla',
   'svc.wholesale.text':
     'Kamera, rekoda, nyaya, vifaa vya uzio na mota kwa wingi kwa mafundi na wauzaji, kwa muda sahihi wa kuletewa.',
@@ -244,6 +260,8 @@ const sw = {
   'partners.title.html': 'Chapa tunazouza na <em>watu tunaofanya nao kazi.</em>',
   'partners.text':
     'Vifaa kutoka kwa watengenezaji tunaowaamini, na taasisi zilizotuamini na maeneo yao.',
+  'partners.scrollHint': 'Sogeza pembeni kuona washirika wote.',
+  'partners.scrollLabel': 'Washirika, sogeza pembeni kuona zaidi',
 
   'contact.eyebrow': 'Wasiliana nasi',
   'contact.title.html': 'Tuambie kuhusu <em>eneo lako.</em>',

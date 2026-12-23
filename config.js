@@ -15,15 +15,24 @@ module.exports = {
   address: 'Capital City Mall, Dodoma, Tanzania',
   hours: { en: 'Mon–Sat, 8:00–17:30', sw: 'Jumatatu–Jumamosi, 2:00 asubuhi–11:30 jioni' },
 
-  // Replace with real partner / client names. Optional `logo` is a path under /public (e.g. "/img/acme.svg").
+  // Optional `logo` is a path under /public (e.g. "/img/acme.svg").
   partners: [
-    { name: 'CRDB BANK' },
-    { name: 'NMB BANK' },
-    { name: 'DODOMA JIJI COUNCIL' },
-    { name: 'OSBORN' },
-    { name: 'CANON ANDREA MWAKA' },
-    { name: 'CAPITAL CITY MALL' }
+    { name: 'CRDB', logo: '/img/crdb.svg' },
+    { name: 'TANROADS', logo: '/img/tanroads.png' },
+    { name: 'NBC', logo: '/img/nbc.svg' },
+    { name: 'Dodoma City Council', logo: '/img/dcc.png' },
+    { name: 'NAOT', logo: '/img/naot.png' },
+    { name: 'HESLB', logo: '/img/heslb.png' },
+    { name: 'UDSM', logo: '/img/udsm.png' },
+    { name: 'Tume ya Taifa ya Uchaguzi (NEC)', logo: '/img/nec.png' },
+    { name: 'Ofisi ya Taifa ya Takwimu', logo: '/img/takwimu.png' },
+    { name: 'FINCA', logo: '/img/finca.png' },
+    { name: 'Imarisha Maisha', logo: '/img/imarisha.png' },
+    { name: 'Kalpa Taru', logo: '/img/kt.png' },
+    { name: 'Larsen & Toubro', logo: '/img/lt.png' },
+    { name: 'Nakiete Pharmacy', logo: '/img/nakiete.png' },
+    { name: 'VETA', logo: '/img/veta.png' }
   ],
 
-  services: ['cctv', 'fence', 'network', 'gate', 'wholesale']
+  services: ['cctv', 'fence', 'network', 'gate', 'fleet', 'wholesale']
 };
